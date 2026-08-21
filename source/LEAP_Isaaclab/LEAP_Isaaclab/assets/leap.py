@@ -7,7 +7,7 @@ Modified template from https://github.com/isaac-sim/IsaacLab/blob/main/source/is
 import math
 
 import isaaclab.sim as sim_utils
-from isaaclab.actuators.actuator_cfg import ImplicitActuatorCfg
+from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets.articulation import ArticulationCfg
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
 from pathlib import Path
@@ -39,7 +39,7 @@ LEAP_HAND_CFG = ArticulationCfg(
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         pos=(0.0, 0.0, 0.5),
-        rot=(0.5, 0.5, -0.5, 0.5),
+        rot=(0.5, -0.5, 0.5, 0.5),  # XYZW (Isaac Lab 3.0); was WXYZ (0.5, 0.5, -0.5, 0.5)
         joint_pos={"a_.*": 0.0},
     ),
     actuators={

@@ -15,10 +15,11 @@ from isaaclab.assets import ArticulationCfg, RigidObjectCfg
 from isaaclab.envs import DirectRLEnvCfg
 from isaaclab.markers import VisualizationMarkersCfg
 from isaaclab.scene import InteractiveSceneCfg
-from isaaclab.sim import PhysxCfg, SimulationCfg
+from isaaclab.sim import SimulationCfg
+from isaaclab_physx.physics import PhysxCfg
 from isaaclab.sim.spawners.materials.physics_materials_cfg import RigidBodyMaterialCfg
-from isaaclab.utils import configclass
-from isaaclab.actuators.actuator_cfg import ImplicitActuatorCfg
+from isaaclab.utils.configclass import configclass
+from isaaclab.actuators import ImplicitActuatorCfg
 from isaaclab.assets.articulation import ArticulationCfg
 from isaaclab.utils.assets import ISAAC_NUCLEUS_DIR
 import isaaclab.envs.mdp as mdp
@@ -57,6 +58,7 @@ class EventCfg:
             "asset_cfg": SceneEntityCfg("robot"),  
             "stiffness_distribution_params":(3.0, 3.0), 
             "damping_distribution_params": (0.1, 0.1),  
+            "operation": "abs",  # Isaac Lab 3.0: __init__에서 필수. "abs"는 2.x 기본값과 동일
             "distribution": "uniform",
         },
     )
@@ -114,7 +116,7 @@ class LeapHandEnvCfg(DirectRLEnvCfg):
             static_friction=1.0,
             dynamic_friction=1.0,
         ),
-        physx=PhysxCfg(
+        physics=PhysxCfg(
             bounce_threshold_velocity=0.2,
             gpu_max_rigid_contact_count=2**25,
             gpu_max_rigid_patch_count=2**25
@@ -152,7 +154,7 @@ class LeapHandEnvCfg(DirectRLEnvCfg):
             mass_props=sim_utils.MassPropertiesCfg(density=400.0),
             scale=(1.2, 1.2, 1.2),
         ),
-        init_state=RigidObjectCfg.InitialStateCfg(pos=(-0.00, -0.1, 0.56), rot=(1.0, 0.0, 0.0, 0.0)),
+        init_state=RigidObjectCfg.InitialStateCfg(pos=(-0.00, -0.1, 0.56), rot=(0.0, 0.0, 0.0, 1.0)),
     )
     # goal object
     goal_object_cfg: VisualizationMarkersCfg = VisualizationMarkersCfg(

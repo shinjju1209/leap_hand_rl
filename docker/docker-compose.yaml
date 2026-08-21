@@ -1,5 +1,7 @@
 x-default-isaac-lab-template-environment: &default-isaac-lab-template-environment
   - OMNI_KIT_ALLOW_ROOT=1
+  - DISPLAY=${DISPLAY}
+  - NVIDIA_DRIVER_CAPABILITIES=all
 
 x-default-isaac-lab-template-deploy: &default-isaac-lab-template-deploy
   resources:
@@ -18,12 +20,15 @@ services:
       args:
         - ISAACLAB_BASE_IMAGE_ARG=${ISAACLAB_BASE_IMAGE}
         - DOCKER_ISAACLAB_EXTENSION_TEMPLATE_PATH_ARG=${DOCKER_ISAACLAB_EXTENSION_TEMPLATE_PATH}
-    image: isaac-lab-template
-    container_name: isaac-lab-template
+    image: leap-hand-isaaclab:sim6.0.1
+    container_name: leap-hand-sim6
     volumes:
       - type: bind
         source: ../
         target: ${DOCKER_ISAACLAB_EXTENSION_TEMPLATE_PATH}
+      - type: bind
+        source: /tmp/.X11-unix
+        target: /tmp/.X11-unix
     network_mode: host
     environment: *default-isaac-lab-template-environment
     deploy: *default-isaac-lab-template-deploy
